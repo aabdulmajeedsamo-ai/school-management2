@@ -35,7 +35,7 @@ export default function ProfilePage() {
     <div style={{ width: "220px", background: "#1E3A5F", flexShrink: 0, display: "flex", flexDirection: "column" }}>
       <div style={{ padding: "20px 16px", borderBottom: "1px solid rgba(255,255,255,0.1)", textAlign: "center" }}>
         <div style={{ width: 60, height: 60, borderRadius: "50%", border: "3px solid #F5A623", overflow: "hidden", position: "relative", margin: "0 auto 8px" }}>
-          <Image src="/admin.jpeg" alt="Student" fill style={{ objectFit: "cover", objectPosition: "top" }} />
+          <Image src="/admin.jpg.jpeg" alt="Student" fill style={{ objectFit: "cover", objectPosition: "top" }} />
         </div>
         <div style={{ color: "#fff", fontSize: "13px", fontWeight: 700 }}>{name}</div>
         <div style={{ color: "#F5A623", fontSize: "11px" }}>Class 10-A | Roll: 001</div>
@@ -74,7 +74,7 @@ export default function ProfilePage() {
           {/* Profile Card */}
           <div style={{ background: "#fff", borderRadius: "16px", padding: "28px", marginBottom: "20px", display: "flex", alignItems: "center", gap: "28px", boxShadow: "0 2px 8px rgba(0,0,0,0.05)" }}>
             <div style={{ width: 100, height: 100, borderRadius: "50%", border: "4px solid #F5A623", overflow: "hidden", position: "relative", flexShrink: 0 }}>
-              <Image src="/admin.jpeg" alt={name} fill style={{ objectFit: "cover", objectPosition: "top" }} />
+              <Image src="/admin.jpg.jpeg" alt={name} fill style={{ objectFit: "cover", objectPosition: "top" }} />
             </div>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: "22px", fontWeight: 800, color: "#1E3A5F", marginBottom: "4px" }}>{name}</div>

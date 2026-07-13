@@ -86,7 +86,7 @@ export default function DashboardPage() {
         {/* Profile */}
         <div style={{ padding: "0 16px 20px", borderBottom: "1px solid rgba(255,255,255,0.1)", textAlign: "center" }}>
           <div style={{ width: 66, height: 66, borderRadius: "50%", border: `3px solid ${roleColor}`, overflow: "hidden", position: "relative", margin: "0 auto 10px", background: "#fff" }}>
-            <Image src="/admin.jpeg" alt="User" fill style={{ objectFit: "cover", objectPosition: "top" }} />
+            <Image src="/admin.jpg.jpeg" alt="User" fill style={{ objectFit: "cover", objectPosition: "top" }} />
           </div>
           {sidebarOpen && (
             <>
@@ -131,35 +131,31 @@ export default function DashboardPage() {
             <p style={{ fontSize: "12px", color: "#888", margin: 0 }}>Welcome back, {name}!</p>
           </div>
 
-          {/* Top Right — role + notif + avatar */}
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-
-            {/* Date */}
-            <span style={{ fontSize: "12px", color: "#888" }}>
-              📅 {new Date().toDateString()}
-            </span>
-
-            {/* Role Badge */}
-            <div style={{ background: roleColor + "15", color: roleColor, fontSize: "12px", fontWeight: 700, padding: "5px 12px", borderRadius: "20px", textTransform: "capitalize" }}>
-              {roleIcon} {role}
+          {/* Top Right — Premium Controls */}
+          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+            
+            {/* Search Bar (Visual) */}
+            <div style={{ background: "#f1f5f9", borderRadius: "8px", padding: "8px 12px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ fontSize: "14px", color: "#94a3b8" }}>🔍</span>
+              <input type="text" placeholder="Search..." style={{ border: "none", background: "transparent", outline: "none", fontSize: "13px", color: "#334155", width: "120px" }} />
             </div>
 
+            <div style={{ width: "1px", height: "24px", background: "#e2e8f0" }} />
+
             {/* Notification Bell */}
-            <div style={{ position: "relative" }}>
-              <button onClick={() => setNotifOpen(!notifOpen)}
-                style={{ background: "#f8f9fa", border: "1px solid #e5e7eb", borderRadius: "50%", width: 36, height: 36, cursor: "pointer", fontSize: "16px", display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
-                🔔
-                <span style={{ position: "absolute", top: -2, right: -2, width: 14, height: 14, background: "#ef4444", borderRadius: "50%", fontSize: "8px", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>4</span>
-              </button>
+            <div style={{ position: "relative", cursor: "pointer" }} onClick={() => setNotifOpen(!notifOpen)}>
+              <span style={{ fontSize: "18px", color: "#64748b" }}>🔔</span>
+              <span style={{ position: "absolute", top: -2, right: -4, width: 8, height: 8, background: "#ef4444", borderRadius: "50%", border: "2px solid #fff" }} />
+              
               {notifOpen && (
-                <div style={{ position: "absolute", top: "44px", right: 0, background: "#fff", border: "1px solid #e5e7eb", borderRadius: "12px", padding: "12px", width: "260px", boxShadow: "0 8px 24px rgba(0,0,0,0.12)", zIndex: 50 }}>
-                  <div style={{ fontSize: "13px", fontWeight: 700, color: "#1E3A5F", marginBottom: "10px" }}>🔔 Notifications</div>
+                <div style={{ position: "absolute", top: "40px", right: -10, background: "#fff", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "16px", width: "300px", boxShadow: "0 10px 40px rgba(0,0,0,0.1)", zIndex: 50 }}>
+                  <div style={{ fontSize: "14px", fontWeight: 700, color: "#1e293b", marginBottom: "12px" }}>Notifications</div>
                   {notifications.map((n, i) => (
-                    <div key={i} style={{ display: "flex", gap: "8px", padding: "8px 0", borderBottom: i < notifications.length - 1 ? "1px solid #f3f4f6" : "none" }}>
-                      <div style={{ width: 7, height: 7, borderRadius: "50%", background: n.color, flexShrink: 0, marginTop: 5 }} />
+                    <div key={i} className="hover-lift" style={{ display: "flex", gap: "12px", padding: "12px", background: "#f8fafc", borderRadius: "8px", marginBottom: i < notifications.length - 1 ? "8px" : "0" }}>
+                      <div style={{ width: 8, height: 8, borderRadius: "50%", background: n.color, flexShrink: 0, marginTop: 4 }} />
                       <div>
-                        <div style={{ fontSize: "12px", color: "#333" }}>{n.text}</div>
-                        <div style={{ fontSize: "10px", color: "#aaa" }}>{n.time}</div>
+                        <div style={{ fontSize: "13px", color: "#334155", fontWeight: 500 }}>{n.text}</div>
+                        <div style={{ fontSize: "11px", color: "#94a3b8", marginTop: "4px" }}>{n.time}</div>
                       </div>
                     </div>
                   ))}
@@ -167,10 +163,18 @@ export default function DashboardPage() {
               )}
             </div>
 
-            {/* Avatar */}
-            <div style={{ width: 36, height: 36, borderRadius: "50%", overflow: "hidden", position: "relative", border: `2px solid ${roleColor}` }}>
-              <Image src="/admin.jpeg" alt="User" fill style={{ objectFit: "cover", objectPosition: "top" }} />
+            {/* Profile Dropdown Area */}
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer", background: "#f8fafc", padding: "4px 12px 4px 4px", borderRadius: "30px", border: "1px solid #e2e8f0" }}>
+              <div style={{ width: 32, height: 32, borderRadius: "50%", overflow: "hidden", position: "relative" }}>
+                <Image src="/admin.jpg.jpeg" alt="User" fill style={{ objectFit: "cover", objectPosition: "top" }} />
+              </div>
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <span style={{ fontSize: "13px", fontWeight: 700, color: "#1e293b", lineHeight: 1 }}>{name}</span>
+                <span style={{ fontSize: "11px", color: "#64748b", textTransform: "capitalize" }}>{role}</span>
+              </div>
+              <span style={{ fontSize: "10px", color: "#94a3b8", marginLeft: "4px" }}>▼</span>
             </div>
+
           </div>
         </header>
 
